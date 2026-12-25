@@ -159,7 +159,7 @@ select option{color:#111}
     <br>
     <h1 class="names script">Rishabh<br><span class="heart" style="font-size: 80px;">❤</span><br>Swati</h1>
     <p class="y" style="font-size:26px;color:var(--haldi)">शुभ विवाह</p>
-    <p>Together with their families<br>11 February 2027</p>
+    <p>Together with their families</p>
     <br>
     <div class="diyas"><i class="diya"></i><i class="diya"></i><i class="diya"></i></div>
   </div>
@@ -335,7 +335,7 @@ function ride(){
 }
 addEventListener("scroll",ride,{passive:true});ride();
 
-const vows=["साथ मिलकर घर का पालन करेंगे","एक-दूसरे की शक्ति बनेंगे","मेहनत से समृद्धि लाएँगे","सुख-दुख में साथ रहेंगे","परिवार का सम्मान करेंगे","हर ऋतु साथ निभाएँगे","जीवनभर सच्चे मित्र रहेंगे"];
+const vows=["साथ मिलकर घर का पालन करेंगे","एक-दूसरे की शक्ति बनेंगे","मेहनत से समृद्धि लाएँगे","सुख-दुख में साथ रहेंगे","परिवार का सम्मान करेंगे","हर ऋत साथ निभाएँगे","जीवनभर सच्चे मित्र रहेंगे"];
 let v=0;function vow(){$("vow").textContent=`वचन ${v+1}: ${vows[v]}`;[...$("dots").children].forEach((d,i)=>d.className=i<=v?"on":"");v=(v+1)%7}
 vow();setInterval(vow,3000);
 
