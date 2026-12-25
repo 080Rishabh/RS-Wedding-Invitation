@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#4a0410">
+<title>Rishabh ❤ Swati | शुभ विवाह</title>
+<link rel="icon" href="assets/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Mukta:wght@300;500;700&family=Yatra+One&display=swap" rel="stylesheet">
+<style>
+:root{--sindoor:#8c0f22;--deep:#3a0310;--marigold:#f59e0b;--haldi:#ffd23f;--peacock:#0c5c59;--rani:#b8175a;--cream:#fff3d9}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Mukta,sans-serif;background:var(--deep);color:var(--cream);overflow-x:hidden;line-height:1.7;text-align:center}
+body.locked{overflow:hidden;height:100vh}
+h1,h2,h3,.y{font-family:"Yatra One",serif;font-weight:400;line-height:1.3}
+h2{font-size:clamp(32px,6vw,52px);color:var(--haldi);margin-bottom:8px}
+section{padding:80px 16px;position:relative}
+.wrap{max-width:900px;margin:auto}
+.script{font-family:"Great Vibes",cursive;font-weight:400}
+.btn{font:700 15px Mukta,sans-serif;border:0;border-radius:99px;padding:12px 24px;background:linear-gradient(135deg,var(--haldi),var(--marigold));color:var(--deep);cursor:pointer;text-decoration:none;display:inline-block;margin:6px}
+.btn:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+/* temple doors */
+#gate{position:fixed;inset:0;z-index:50;perspective:1400px;transition:visibility 0s 2s}
+.door{position:absolute;top:0;bottom:0;width:50%;background:repeating-linear-gradient(90deg,transparent 0 38px,#0002 38px 40px),linear-gradient(160deg,#a3142b,#4a0410);border:10px double var(--marigold);transition:transform 1.8s cubic-bezier(.6,0,.3,1)}
+.door.l{left:0;transform-origin:left}.door.r{right:0;transform-origin:right}
+.open .l{transform:rotateY(-105deg)}.open .r{transform:rotateY(105deg)}
+.open{visibility:hidden}
+.seal{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px;transition:opacity .5s}
+.open .seal{opacity:0}
+.seal .om{font-size:54px;color:var(--haldi)}
+.seal h1{font-size:clamp(56px,13vw,100px);color:#fff}
+
+/* toran */
+#toran{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;pointer-events:none;height:140px;overflow:hidden}
+.lari{display:flex;flex-direction:column;align-items:center;transform-origin:top;animation:sway 3.5s ease-in-out infinite alternate}
+.lari i{width:17px;height:17px;border-radius:50%;background:radial-gradient(circle,#ffdb4d,#f27a00 70%);margin-top:-3px}
+.lari b{width:11px;height:20px;background:#2f7d32;border-radius:0 100% 0 100%;transform:rotate(45deg)}
+@keyframes sway{from{rotate:-6deg}to{rotate:6deg}}
+
+#hero{min-height:100vh;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 45%,#a5162e,var(--deep) 70%);overflow:hidden}
+.mandala{position:absolute;width:min(720px,135vw);aspect-ratio:1;border-radius:50%;opacity:.17;background:repeating-conic-gradient(var(--haldi) 0 4deg,transparent 4deg 15deg);-webkit-mask:repeating-radial-gradient(#000 0 18px,#0000 19px 30px);mask:repeating-radial-gradient(#000 0 18px,#0000 19px 30px);animation:spin 90s linear infinite}
+@keyframes spin{to{rotate:360deg}}
+.arch{position:relative;margin-top:90px;border:3px solid var(--marigold);outline:1px solid var(--marigold);outline-offset:8px;border-radius:300px 300px 16px 16px;padding:70px 20px 34px;width:min(520px,94%);background:#3a0310aa}
+.arch .names{font-size:clamp(66px,15vw,108px);line-height:1.05;color:#fff}
+.heart{display:inline-block;color:#ff4d6d;font-size:.45em;animation:beat 1.2s infinite}
+@keyframes beat{30%{scale:1.25}}
+.shlok{color:var(--haldi);font-size:14px}
+.diyas{display:flex;justify-content:center;gap:34px;margin-top:22px}
+.diya{width:42px;height:18px;background:linear-gradient(#e8832a,#7a2e0b);border-radius:0 0 42px 42px;position:relative}
+.diya:after{content:"";position:absolute;left:14px;bottom:17px;width:13px;height:23px;background:radial-gradient(at 50% 70%,#fff,#ffd23f 40%,#f4510b);border-radius:50% 50% 45% 45%/70% 70% 30% 30%;box-shadow:0 0 22px 7px #ffa60088;animation:flame .35s infinite alternate}
+@keyframes flame{to{transform:scale(.86,1.12) rotate(4deg)}}
+
+/* scratch */
+#reveal{background:var(--cream);color:var(--deep)}
+#reveal h2,.light h2{color:var(--sindoor)}
+.scratch{position:relative;max-width:420px;height:230px;margin:24px auto;border-radius:200px 200px 20px 20px;overflow:hidden;background:var(--sindoor);color:#fff;display:flex;flex-direction:column;justify-content:center;border:5px solid var(--marigold)}
+.scratch .y{font-size:40px;color:var(--haldi)}
+canvas#sc{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:pointer;transition:opacity .8s}
+
+/* phera countdown */
+#count{background:radial-gradient(circle at 50% 55%,#b3202f,#4a0410 72%);overflow:hidden}
+#count:before{content:"";position:absolute;left:50%;top:50%;width:900px;height:900px;margin:-450px;border-radius:50%;background:repeating-conic-gradient(#ffd23f18 0 6deg,#0000 6deg 18deg);animation:spin 60s linear infinite}
+#count>*{position:relative}
+.couple{font-size:46px;margin:6px 0 18px}
+.couple span{display:inline-block;animation:flame .4s infinite alternate}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;max-width:760px;margin:auto}
+.dial{aspect-ratio:1;position:relative;display:grid;place-content:center;border-radius:50%;line-height:1.2}
+.dial:before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(#ffd23f var(--p,0%),#ffffff26 0);-webkit-mask:radial-gradient(closest-side,#0000 82%,#000 83%);mask:radial-gradient(closest-side,#0000 82%,#000 83%);filter:drop-shadow(0 0 6px #ffb300)}
+.dial:after{content:"";position:absolute;inset:-9px;border-radius:50%;border:5px dotted var(--marigold);animation:spin 20s linear infinite}
+.dial b{font:clamp(34px,7vw,60px) "Yatra One";color:#fff;text-shadow:0 0 18px #ffb300}
+.dial b.pop{animation:pop .5s}
+@keyframes pop{from{transform:scale(1.3);color:#ffd23f}}
+.dial span{color:var(--haldi);font-weight:700}
+@media(max-width:600px){.cd{grid-template-columns:repeat(2,1fr);max-width:310px;gap:28px}.dial b{font-size:44px}}
+
+/* timeline */
+.day{margin:44px 0 18px;font-size:28px;color:var(--marigold)}
+.ev{display:grid;grid-template-columns:70px 1fr;gap:16px;text-align:left;max-width:620px;margin:0 auto 16px;padding:20px;border-radius:40px 12px 40px 12px;background:var(--c);border:2px solid #ffd23f66;cursor:pointer;opacity:0;translate:var(--x) 0;transition:opacity .8s,translate .8s}
+.ev.in{opacity:1;translate:0}
+.ev .ic{font-size:44px;align-self:center;text-align:center}
+.ev h3{font-size:25px;color:#fff}
+.ev time{font-weight:700;color:var(--haldi)}
+.ev.next{box-shadow:0 0 0 4px var(--haldi),0 0 34px #ffd23f88}
+
+/* baraat road */
+#baraat{background:linear-gradient(#130a35,#3a1457);overflow:hidden}
+.road{position:relative;height:130px;margin-top:20px;border-bottom:6px dashed var(--haldi)}
+#horse{position:absolute;bottom:4px;left:0;font-size:52px;white-space:nowrap}
+#horse span{display:inline-block;transform:scaleX(-1);animation:trot .4s infinite alternate}
+@keyframes trot{to{translate:0 -8px}}
+.cities{display:flex;justify-content:space-between;font-size:20px;margin-top:10px}
+
+/* pheras */
+.fire{position:relative;width:250px;height:250px;margin:30px auto;border:2px dashed var(--marigold);border-radius:50%;display:grid;place-items:center;font-size:70px}
+.fire span{animation:flame .4s infinite alternate}
+.orbit{position:absolute;inset:-22px;animation:spin 9s linear infinite}
+.orbit i{position:absolute;top:0;left:calc(50% - 40px);font-size:42px;font-style:normal;animation:spin 9s linear infinite reverse}
+
+.light{background:var(--cream);color:var(--deep)}
+.fam{display:flex;flex-wrap:wrap;justify-content:center;gap:20px;margin-top:24px}
+.fam div{flex:1 1 260px;max-width:340px;border:4px double var(--sindoor);border-radius:150px 150px 12px 12px;padding:45px 14px 20px}
+.photo{width:min(360px,90%);border-radius:200px 200px 16px 16px;border:6px solid var(--marigold);margin-top:24px;min-height:200px;background:var(--sindoor)}
+.gallery{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:40px 20px}
+.gallery button{flex:0 0 230px;scroll-snap-align:center;background:#fff;border:0;padding:10px 10px 38px;rotate:-4deg;box-shadow:0 12px 25px #0005;cursor:pointer;transition:rotate .3s,scale .3s}
+.gallery button:nth-child(even){rotate:4deg}
+.gallery button:hover{rotate:0deg;scale:1.06}
+.gallery img{width:100%;height:270px;object-fit:cover;display:block;background:#ecd3a5}
+dialog{margin:auto;border:0;background:none;max-width:95vw;max-height:95vh;text-align:center}
+dialog::backdrop{background:#100005ee}
+dialog img,dialog video{max-width:92vw;max-height:80vh;border-radius:12px}
+
+form{max-width:520px;margin:24px auto 0;display:grid;gap:12px}
+input,select,textarea{font:inherit;width:100%;padding:12px 16px;border-radius:14px;border:2px solid var(--marigold);background:var(--cream);color:var(--deep)}
+iframe{width:100%;height:300px;border:0;border-radius:20px;margin-top:20px}
+.fall{position:fixed;top:-30px;z-index:40;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translate(var(--d),110vh) rotate(500deg)}}
+#music{position:fixed;right:14px;bottom:14px;z-index:30;width:50px;height:50px;border-radius:50%;border:2px solid var(--deep);background:var(--haldi);font-size:22px;cursor:pointer}
+@media(max-width:480px){.cd div{width:70px}.ev{grid-template-columns:48px 1fr;gap:10px}.ev .ic{font-size:34px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:0s!important}}
+</style>
+</head>
+<body class="locked">
+
+<div id="gate">
+  <div class="door l"></div><div class="door r"></div>
+  <div class="seal">
+    <div class="om y">॥ श्री गणेशाय नमः ॥</div>
+    <h1 class="script">Rishabh &amp; Swati</h1>
+    <button class="btn" id="enter">Open Invitation</button>
+  </div>
+</div>
+<button id="music" aria-label="Play or pause music">🔇</button>
+<audio id="song" src="assets/song.mp3" loop></audio>
+
+<section id="hero">
+  <div class="mandala"></div>
+  <div id="toran"></div>
+  <div class="arch">
+    <p class="shlok">वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।<br>निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥</p>
+    <br>
+    <h1 class="names script">Rishabh<br><span class="heart">❤</span><br>Swati</h1>
+    <p class="y" style="font-size:26px;color:var(--haldi)">शुभ विवाह</p>
+    <p>Together with their families<br>11 February 2027, Indore</p>
+    <br>
+    <div class="diyas"><i class="diya"></i><i class="diya"></i><i class="diya"></i></div>
+  </div>
+</section>
+
+<section id="reveal">
+  <h2>शुभ तिथि</h2>
+  <div class="scratch">
+    <div class="y">11 February 2027</div>
+    <p>Thursday, Indore</p>
+    <canvas id="sc"></canvas>
+  </div>
+</section>
+
+<section id="count">
+  <h2 id="pheraTitle">शुभ फेरे</h2>
+  <p id="pheraText">Every second brings us closer</p>
+  <br>
+  <div class="cd"><div class="dial"><b id="d">0</b><span>Days</span></div><div class="dial"><b id="h">0</b><span>Hours</span></div><div class="dial"><b id="m">0</b><span>Minutes</span></div><div class="dial"><b id="s">0</b><span>Seconds</span></div></div>
+</section>
+
+<section id="events">
+  <h2>मंगल कार्यक्रम</h2>
+  <p>Tap any ceremony for a shower of its colours.</p>
+  <div id="list"></div>
+  <button class="btn" id="cal">Add all events to my calendar</button>
+</section>
+
+<section id="baraat">
+  <h2>बारात प्रस्थान</h2>
+  <p>10 February, रात 11:45 बजे, नीमच से इंदौर के लिए</p>
+  <div class="wrap">
+    <div class="road"><div id="horse">🎺🥁<span>🏇</span></div></div>
+    <div class="cities y"><span>🏠 नीमच</span><span>इंदौर 🛕</span></div>
+  </div>
+</section>
+
+<section id="phera">
+  <h2>सात फेरे, सात वचन</h2>
+  <div class="fire"><span>🔥</span><div class="orbit"><i>👫</i></div></div>
+  <p class="y" id="vow" style="font-size:22px" aria-live="polite"></p>
+</section>
+
+<section class="light">
+  <h2>दो परिवार, एक बंधन</h2>
+  <img class="photo" src="assets/engagement-2.jpeg" alt="Rishabh and Swati">
+  <div class="fam">
+    <div><h3>Groom's Family</h3><p>Mrs. Mangla Gujetiya<br>Mr. Mukesh Gujetiya</p></div>
+    <div><h3>Bride's Family</h3><p>Mrs. Nutan Jinwal<br>Mr. Shankarlal Jinwal</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>सगाई की यादें</h2>
+  <p>Swipe through, and tap a photo to see it large.</p>
+  <div class="gallery" id="gal"></div>
+  <button class="btn" id="reelBtn">▶ Play our engagement reel</button>
+</section>
+
+<section class="light">
+  <h2>स्थान · Venues</h2>
+  <p><b>Wedding, 11 Feb:</b> Indore, Madhya Pradesh<br><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Indore">Open Indore map</a></p>
+  <p><b>Reception, 12 Feb:</b> Shree Nath Marriage Garden, Neemuch<br><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Shree+Nath+Marriage+Garden+Neemuch">Get directions</a></p>
+  <div class="wrap"><iframe loading="lazy" title="Reception venue map" src="https://www.google.com/maps?q=Shree+Nath+Marriage+Garden+Neemuch&output=embed"></iframe></div>
+</section>
+
+<section id="rsvp">
+  <h2>आशीर्वाद दीजिए</h2>
+  <form id="wish" action="https://formspree.io/f/xkjjqdry" method="POST">
+    <input name="Guest Name" placeholder="Your name" aria-label="Your name" required>
+    <select name="Attendance" aria-label="Attendance" required><option value="">Will you join us?</option><option>Joyfully attending</option><option>Sending love from afar</option></select>
+    <textarea name="Wedding Wishes" rows="4" placeholder="Your blessing for the couple" aria-label="Your wishes"></textarea>
+    <input type="hidden" name="_subject" value="New Wedding RSVP - Rishabh & Swati">
+    <button class="btn">Send blessing</button>
+    <p id="msg" role="status"></p>
+  </form>
+  <a class="btn" id="share" target="_blank" rel="noopener">Share on WhatsApp</a>
+  <p class="script" style="font-size:48px;margin-top:40px">Rishabh &amp; Swati</p>
+  <p>Gujetiya &amp; Jinwal Families</p>
+</section>
+
+<dialog id="box"><div id="boxBody"></div><button class="btn" id="close">Close</button></dialog>
+
+<script>
+const $=id=>document.getElementById(id);
+/* Edit events here: [start IST, icon, title, note, place, colour, emojis] */
+const EV=[
+["2027-02-09T15:00","🌼","हल्दी · Carnival Haldi","Wear sky blue and come ready to turn yellow.","Neemuch","#a86500",["💛","🌼"]],
+["2027-02-10T08:00","🐘","गणपति स्थापना","We welcome Bappa to bless every ritual.","Neemuch","#a3142b",["🌺","🐘"]],
+["2027-02-10T09:00","🪔","कलश एवं माताजी पूजन","Prayers to Mataji with the sacred kalash.","Neemuch","#b8175a",["🪔","🌸"]],
+["2027-02-10T14:00","🙏","गुरु पूजन","Seeking our Guru’s blessings.","Neemuch","#0c5c59",["🙏","✨"]],
+["2027-02-10T19:30","💃","बिंदोली","Dhol, dancing and the groom’s procession.","Neemuch","#5b2a86",["🥁","💃"]],
+["2027-02-10T23:45","🐎","बारात प्रस्थान","The baraat leaves Neemuch for Indore.","Neemuch","#23286b",["🎺","🎉"]],
+["2027-02-11T12:15","💍","शुभ विवाह","The day two lives become one.","Indore","#8c0f22",["❤️","🌹"]],
+["2027-02-12T18:00","🍽️","आशीर्वाद समारोह · Reception","शाम 6 बजे से आपके आगमन तक","Shree Nath Marriage Garden, Neemuch","#7a1f4b",["🎆","✨"]]
+];
+const when=e=>new Date(e[0]+":00+05:30");
+const fmt=(t,o)=>t.toLocaleString("en-IN",{timeZone:"Asia/Kolkata",...o});
+
+let day="";
+EV.forEach((e,i)=>{
+  const t=when(e),dd=fmt(t,{day:"numeric",month:"long",weekday:"long"});
+  if(dd!==day){day=dd;$("list").insertAdjacentHTML("beforeend",`<h3 class="day">${dd}</h3>`)}
+  const el=document.createElement("article");
+  el.className="ev";el.id="ev"+i;el.tabIndex=0;
+  el.style.setProperty("--c",e[5]);el.style.setProperty("--x",i%2?"70px":"-70px");
+  el.innerHTML=`<div class="ic">${e[1]}</div><div><h3>${e[2]}</h3><time>${fmt(t,{hour:"numeric",minute:"2-digit",hour12:true})}</time><p>${e[3]}<br>📍 ${e[4]}</p></div>`;
+  el.onclick=()=>shower(e[6],30);
+  el.onkeydown=k=>{if(k.key==="Enter")el.click()};
+  $("list").append(el);
+});
+const io=new IntersectionObserver(a=>a.forEach(x=>x.isIntersecting&&x.target.classList.add("in")),{threshold:.2});
+document.querySelectorAll(".ev").forEach(e=>io.observe(e));
+
+function shower(set,n){
+  for(let i=0;i<n;i++){
+    const p=document.createElement("span");p.className="fall";p.textContent=set[i%set.length];
+    p.style.cssText=`left:${Math.random()*100}vw;font-size:${14+Math.random()*18}px;animation-duration:${2.5+Math.random()*3}s;animation-delay:${Math.random()}s`;
+    p.style.setProperty("--d",Math.random()*160-80+"px");
+    document.body.append(p);p.onanimationend=()=>p.remove();
+    setTimeout(()=>p.remove(),7000);
+  }
+}
+for(let i=0;i<Math.ceil(innerWidth/34);i++){
+  const n=i%4===0?6:i%2?2:3;
+  $("toran").insertAdjacentHTML("beforeend",`<div class="lari" style="animation-delay:-${i%5*.6}s">${"<i></i>".repeat(n)}<b></b></div>`);
+}
+
+const song=$("song"),mb=$("music");
+song.onplay=()=>mb.textContent="🔊";song.onpause=()=>mb.textContent="🔇";
+mb.onclick=()=>song.paused?song.play().catch(()=>{}):song.pause();
+$("enter").onclick=()=>{
+  scrollTo(0,0);song.play().catch(()=>{});
+  $("gate").classList.add("open");document.body.classList.remove("locked");
+  setTimeout(()=>shower(["🌼","🌹","🌸"],60),700);
+};
+
+const PHERA=new Date("2027-02-11T12:15:00+05:30");
+function tick(){
+  const now=Date.now(),next=EV.findIndex(e=>when(e)>now);
+  document.querySelectorAll(".ev").forEach((el,j)=>el.classList.toggle("next",j===next));
+  const x=Math.max(0,PHERA-now)/1000;
+  if(!x){$("pheraTitle").textContent="शुभ विवाह";$("pheraText").textContent="Our pheras have begun. Thank you for your blessings."}
+  const v=[x/86400,x/3600%24,x/60%60,x%60].map(Math.floor),max=[100,24,60,60];
+  v.forEach((n,k)=>{
+    const b=$("dhms"[k]);
+    b.parentNode.style.setProperty("--p",Math.min(100,n/max[k]*100)+"%");
+    if(b.textContent!=n){b.textContent=n;b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop")}
+  });
+}
+tick();setInterval(tick,1000);
+
+/* scratch card */
+const c=$("sc"),g=c.getContext("2d");let down=false,moves=0;
+function paint(){
+  c.width=c.offsetWidth;c.height=c.offsetHeight;
+  const gr=g.createLinearGradient(0,0,c.width,c.height);
+  ["#9a6a12","#ffe28a","#b8801c","#fff0b0","#9a6a12"].forEach((k,i)=>gr.addColorStop(i/4,k));
+  g.fillStyle=gr;g.fillRect(0,0,c.width,c.height);
+  g.fillStyle="#3a0310";g.font="22px 'Yatra One'";g.textAlign="center";g.fillText("Scratch to reveal",c.width/2,c.height/2);g.fillText("our wedding day",c.width/2,c.height/2+34);
+  g.globalCompositeOperation="destination-out";
+}
+document.fonts.ready.then(paint);
+function scratch(e){
+  if(!down)return;
+  const r=c.getBoundingClientRect();
+  g.beginPath();g.arc(e.clientX-r.left,e.clientY-r.top,26,0,7);g.fill();
+  if(++moves%8)return;
+  const px=g.getImageData(0,0,c.width,c.height).data;let clear=0;
+  for(let i=3;i<px.length;i+=64)if(!px[i])clear++;
+  if(clear>px.length/64*.45&&c.style.opacity!=="0"){c.style.opacity=0;c.style.pointerEvents="none";shower(["🎉","✨","🌼"],50)}
+}
+c.onpointerdown=e=>{down=true;c.setPointerCapture(e.pointerId);scratch(e)};
+c.onpointermove=scratch;c.onpointerup=c.onpointercancel=()=>down=false;
+
+/* baraat moves as you scroll */
+function ride(){
+  const r=$("baraat").getBoundingClientRect(),h=$("horse");
+  const p=Math.min(1,Math.max(0,(innerHeight-r.top)/(innerHeight+r.height*.4)));
+  h.style.left=p*(h.parentNode.offsetWidth-h.offsetWidth)+"px";
+}
+addEventListener("scroll",ride,{passive:true});ride();
+
+const vows=["साथ मिलकर घर का पालन करेंगे","एक-दूसरे की शक्ति बनेंगे","मेहनत से समृद्धि लाएँगे","सुख-दुख में साथ रहेंगे","परिवार का सम्मान करेंगे","हर ऋत साथ निभाएँगे","जीवनभर सच्चे मित्र रहेंगे"];
+let v=0;const vow=()=>{$("vow").textContent=`वचन ${v+1}: ${vows[v]}`;v=(v+1)%7};vow();setInterval(vow,3000);
+
+/* gallery and reel */
+const box=$("box");
+function view(html){$("boxBody").innerHTML=html;box.showModal()}
+[1,4,3,2,5,8,7,6].forEach(n=>{
+  const b=document.createElement("button");
+  b.innerHTML=`<img loading="lazy" src="assets/engagement-${n}.jpeg" alt="Engagement moment">`;
+  b.onclick=()=>view(b.innerHTML.replace('loading="lazy"',""));
+  $("gal").append(b);
+});
+$("reelBtn").onclick=()=>{song.pause();view('<video controls autoplay playsinline><source src="assets/reel.mp4" type="video/mp4"><source src="assets/reel-2.MOV"></video>')};
+$("close").onclick=()=>box.close();
+box.onclose=()=>$("boxBody").innerHTML="";
+
+$("wish").onsubmit=async e=>{
+  e.preventDefault();const f=e.target;$("msg").textContent="Sending…";
+  try{
+    const r=await fetch(f.action,{method:"POST",body:new FormData(f),headers:{Accept:"application/json"}});
+    if(!r.ok)throw 0;
+    f.reset();$("msg").textContent="धन्यवाद! Your blessing has been sent.";shower(["❤️","🌸"],40);
+  }catch{$("msg").textContent="Your blessing wasn’t sent. Check your internet and try again."}
+};
+
+$("share").href="https://wa.me/?text="+encodeURIComponent("Rishabh & Swati की शादी का निमंत्रण 💌 "+location.href);
+$("cal").onclick=()=>{
+  const z=t=>t.toISOString().replace(/[-:]|\.\d{3}/g,"");
+  const body=EV.map((e,i)=>["BEGIN:VEVENT","UID:rs-"+i+"@wedding","DTSTAMP:"+z(new Date()),
+    "DTSTART:"+z(when(e)),"DTEND:"+z(new Date(+when(e)+(i===5?9e5:36e5))),
+    "SUMMARY:Rishabh & Swati - "+e[2],"LOCATION:"+e[4].replace(/,/g,"\\,"),"END:VEVENT"].join("\r\n"));
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//RS//Wedding//EN",...body,"END:VCALENDAR"].join("\r\n")],{type:"text/calendar"}));
+  a.download="rishabh-swati-wedding.ics";a.click();
+};
+</script>
+</body>
+</html>
