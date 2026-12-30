@@ -376,5 +376,33 @@ $("cal").onclick=()=>{
   a.download="rishabh-swati-wedding.ics";a.click();
 };
 </script>
+<!-- Tap hint: start -->
+<style>
+.tap-note{color:#ffe7a8;margin-bottom:22px;font-size:15px}
+.tap{display:inline-block;margin-top:16px;padding:6px 16px;border-radius:99px;border:1px dashed #f4d27a;color:#ffe7a8;font-size:13px;animation:nudge 1.8s ease-in-out infinite}
+@keyframes nudge{50%{scale:1.08;background:#f4d27a26}}
+.ev:active{transform:scale(.97)}
+</style>
+<script>
+(()=>{
+  const list=document.getElementById("list");
+  list.insertAdjacentHTML("beforebegin",'<p class="tap-note">👇 Kisi bhi card par tap karein aur rasm ke rang barsayein ✨</p>');
+
+  list.querySelectorAll(".ev").forEach((el,i)=>{
+    const icons=EV[i][6].slice(0,3).join("");
+    el.insertAdjacentHTML("beforeend",`<div><span class="tap">👆 Tap for ${icons}</span></div>`);
+    el.addEventListener("click",()=>el.querySelector(".tap").textContent=`Once more ${icons}`);
+  });
+
+  // pehla card dikhte hi ek halki demo shower
+  const demo=new IntersectionObserver(([x])=>{
+    if(!x.isIntersecting||document.body.classList.contains("locked"))return;
+    shower(EV[0][6],12);
+    demo.disconnect();
+  },{threshold:.6});
+  demo.observe(list.firstElementChild);
+})();
+</script>
+<!-- Tap hint: end -->
 </body>
 </html>
